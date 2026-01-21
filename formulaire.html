@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulaire d'inscription</title>
+</head>
+<body>
+    
+  <h2>Formulaire d'inscription</h2>
+
+  <form action="" method="post">
+    <label for="nom">Nom :</label><br>
+    <input type="text"  name="nom" required><br><br>
+
+    <label for="prenom">Prénom :</label><br>
+    <input type="text"  name="prenom" required><br><br>
+
+    <label for="dateNaissance">Date de naissance :</label><br>
+    <input type="date"  name="dateNaissance" required><br><br>
+
+    <label for="telephone">Numéro de téléphone :</label><br>
+    <input type="tel" name="telephone"  maxlength="10" required><br><br>
+
+    <label>Sexe :</label><br>
+    <input type="radio"  name="sexe" value="Homme" required>
+    <label for="homme">Homme</label><br>
+    <input type="radio"  name="sexe" value="Femme">
+    <label for="femme">Femme</label><br><br>
+
+    <label for="utilisateur">Nom d'utilisateur :</label><br>
+    <input type="text" name="utilisateur" required><br><br>
+
+    <label for="motdepasse">Mot de passe :</label><br>
+    <input type="password"  name="motdepasse"  required><br><br>
+
+    <label for="confirmer">Confirmer le mot de passe :</label><br>
+    <input type="password" name="confirmer"  required><br><br>
+
+    <label for="email">Email :</label><br>
+    <input type="email"  name="email" required><br><br>
+
+    <button type="submit">connect</button>
+    <button type="reset">Annuler</button>
+  </form>
+
+  
+</body>
+</html>

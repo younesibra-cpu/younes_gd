@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification d'âge</title>
+</head>
+<body>
+ 
+  <p>Entrez votre date de naissance :</p>
+  
+  <form id="test">
+    <input type="date" id="date" required>
+    <button type="submit">Envoyer</button>
+    <button type="reset">Réinsialiser</button>
+     <div id="message"></div>
+  </form>
+
+ 
+
+  <script>
+    document.getElementById("test").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const dt = document.getElementById("date").value;
+      const currentYear = new Date().getFullYear();
+      const datee = new Date(dt).getFullYear();
+      const age = currentYear - datee;
+
+      const message = document.getElementById("message");
+
+  
+      if (age >= 16) {
+        
+        window.location.href = "formulaire.html";
+      } else {
+        message.textContent = "Votre àge est inférieur à 16 ans.";
+      }
+    });
+  </script>
+</body>
+</html>

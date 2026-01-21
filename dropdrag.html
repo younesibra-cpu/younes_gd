@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+   <div class="cont">
+    <div class="ct_todo">
+        <h1><label for="">liste des ordres</label></h1>
+
+        <form action="" class="f_tech">
+            <input type="text" id="in_tech" placeholder="Ajouter un ordre">
+            <button type="submit">submit</button>
+        </form>
+
+        <div class="box_cont">
+
+            <div class="box" id="box_todo">
+                <h3 class="head">Ordres en attente</h3>
+                <p class="tech" draggable="true">read the book</p>
+                <p class="tech" draggable="true">clean the room</p>
+                <p class="tech" draggable="true">eat the meat</p>
+            </div>
+
+            <div class="box" id="box_doing">
+                <h3 class="head">Ordres en travail</h3>
+                <p class="tech" draggable="true">block</p>
+                <p class="tech" draggable="true">clean the bathroom</p>
+                <p class="tech" draggable="true">shower</p>
+            </div>
+
+            <div class="box" id="box_done">
+                <h3 class="head">Ordres réussis</h3>
+                <p class="tech" draggable="true">listen to quran</p>
+                <p class="tech" draggable="true">clear the kitchen</p>
+                <p class="tech" draggable="true">clear the head</p>
+            </div>
+
+        </div>
+    </div>
+   </div>
+<script>
+    const boxes = document.querySelectorAll(".box");
+    const form = document.querySelector(".f_tech");
+    const input = document.querySelector("#in_tech");
+
+    // Fonction : créer une tâche
+    function createTask(text) {
+        const p = document.createElement("p");
+        p.classList.add("tech");
+        p.setAttribute("draggable", "true");
+
+        // Span texte
+        const span = document.createElement("span");
+        span.textContent = text;
+
+        // ICON EDIT
+        const edit = document.createElement("i");
+        edit.className = "fa-solid fa-pen edit-icon";
+        edit.style.cursor = "pointer";
+        edit.style.marginLeft = "10px";
+        edit.style.color = "#007bff";
+
+        // ICON TRASH
+        const del = document.createElement("i");
+        del.className = "fa-solid fa-trash delete-icon";
+        del.style.cursor = "pointer";
+        del.style.marginLeft = "10px";
+        del.style.color = "red";
+
+        // Action supprimer
+        del.addEventListener("click", () => p.remove());
+
+        // Action éditer
+        edit.addEventListener("click", () => {
+            const newText = prompt("Modifier l’ordre :", span.textContent);
+            if (newText !== null && newText.trim() !== "") {
+                span.textContent = newText;
+            }
+        });
+
+        // Ajout des éléments
+        p.appendChild(span);
+        p.appendChild(edit);
+        p.appendChild(del);
+
+        // Drag events
+        p.addEventListener('dragstart', () => p.classList.add('selectionner'));
+        p.addEventListener('dragend', () => p.classList.remove('selectionner'));
+
+        return p;
+    }
+
+    // Ajouter une nouvelle tâche
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (input.value.trim() === "") return;
+
+        const newTask = createTask(input.value);
+        document.querySelector("#box_todo").appendChild(newTask);
+
+        input.value = "";
+    });
+
+    // Drag & Drop
+    boxes.forEach(box => {
+        box.addEventListener("dragover", e => e.preventDefault());
+        box.addEventListener("drop", () => {
+            const element = document.querySelector(".selectionner");
+            box.appendChild(element);
+        });
+    });
+</script>
+
+</body>
+</html>

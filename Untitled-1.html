@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TMAX Game 🛵</title>
+    <style>
+      body {
+        margin: 0;
+        background: #111;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+        font-family: Arial, sans-serif;
+      }
+      canvas {
+        background: #444;
+        border: 3px solid white;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" width="400" height="600"></canvas>
+
+    <script>
+      const canvas = document.getElementById("game");
+      const ctx = canvas.getContext("2d");
+
+      // ==================== MOTO ====================
+      let moto = {
+        x: 180,
+        y: 450,
+        width: 40,
+        height: 90,
+        speed: 6,
+      };
+
+      // ==================== ROUTE ====================
+      let roadY = 0;
+
+      // ==================== CONTROLES ====================
+      let left = false;
+      let right = false;
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") left = true;
+        if (e.key === "ArrowRight") right = true;
+      });
+      document.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowLeft") left = false;
+        if (e.key === "ArrowRight") right = false;
+      });
+
+      // ==================== SCORE & VITESSE ====================
+      let score = 0;
+      let speed = 5;
+      let gameOver = false;
+
+      // ==================== VOITURES ====================
+      let cars = [];
+
+      function createCar() {
+        let car = {
+          x: Math.random() * 340,
+          y: -100,
+          width: 50,
+          height: 80,
+        };
+        cars.push(car);
+      }
+
+      // ==================== ROUTE ====================
+      function drawRoad() {
+        ctx.fillStyle = "#555";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 4;
+        ctx.setLineDash([20, 20]);
+        ctx.beginPath();
+        ctx.moveTo(200, roadY);
+        ctx.lineTo(200, canvas.height + roadY);
+        ctx.stroke();
+
+        roadY += speed;
+        if (roadY > 40) roadY = 0;
+      }
+
+      // ==================== MOTO ====================
+      function drawMoto() {
+        ctx.fillStyle = "#1e90ff";
+        ctx.fillRect(moto.x, moto.y, moto.width, moto.height);
+
+        ctx.fillStyle = "black";
+        ctx.beginPath();
+        ctx.arc(moto.x + moto.width / 2, moto.y - 5, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(
+          moto.x + moto.width / 2,
+          moto.y + moto.height + 5,
+          12,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
+      }
+
+      // ==================== VOITURES ====================
+      function drawCars() {
+        ctx.fillStyle = "red";
+        cars.forEach((car) => {
+          ctx.fillRect(car.x, car.y, car.width, car.height);
+          car.y += speed;
+        });
+
+        cars = cars.filter((car) => car.y < canvas.height + 100);
+      }
+
+      // ==================== COLLISION ====================
+      function checkCollision() {
+        cars.forEach((car) => {
+          if (
+            moto.x < car.x + car.width &&
+            moto.x + moto.width > car.x &&
+            moto.y < car.y + car.height &&
+            moto.y + moto.height > car.y
+          ) {
+            gameOver = true;
+          }
+        });
+      }
+
+      // ==================== SCORE ====================
+      function drawScore() {
+        ctx.fillStyle = "white";
+        ctx.font = "18px Arial";
+        ctx.fillText("Score: " + score, 10, 30);
+        ctx.fillText("Vitesse: " + speed, 10, 55);
+      }
+
+      // ==================== UPDATE ====================
+      function update() {
+        if (left && moto.x > 0) moto.x -= moto.speed;
+        if (right && moto.x < canvas.width - moto.width) moto.x += moto.speed;
+
+        score++;
+        if (score % 500 === 0) speed++;
+
+        checkCollision();
+      }
+
+      // ==================== GAME OVER ====================
+      function drawGameOver() {
+        ctx.fillStyle = "rgba(0,0,0,0.7)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "white";
+        ctx.font = "30px Arial";
+        ctx.fillText("GAME OVER 💥", 90, 280);
+        ctx.font = "20px Arial";
+        ctx.fillText("Score: " + score, 150, 320);
+      }
+
+      // ==================== LOOP ====================
+      let carTimer = 0;
+
+      function gameLoop() {
+        if (gameOver) {
+          drawGameOver();
+          return;
+        }
+
+        drawRoad();
+        update();
+        drawMoto();
+        drawCars();
+        drawScore();
+
+        carTimer++;
+        if (carTimer > 100) {
+          createCar();
+          carTimer = 0;
+        }
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      gameLoop();
+    </script>
+  </body>
+</html>

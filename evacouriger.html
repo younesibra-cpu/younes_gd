@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Formulaire</title>
+<style>
+    .error {
+        color: red;
+        font-size: 14px;
+        display: none;
+    }
+    .valid {
+        background: lightgreen;
+    }
+    .invalid {
+        background: rgb(255, 150, 150);
+    }
+</style>
+</head>
+
+<body>
+
+<form id="form" novalidate> 
+    <label>Nom :</label>
+    <input type="text" id="nom">
+    <div id="nomErr" class="error">Le nom doit contenir au moins 5 caractères.</div>
+    <br>
+
+    <label>Age :</label>
+    <input type="number" id="age">
+    <div id="ageErr" class="error">Vous devez avoir au moins 18 ans.</div>
+    <br>
+
+    <label>Année :</label>
+    <input type="number" id="anne">
+    <div id="anneErr" class="error">L'année doit contenir exactement 4 chiffres.</div>
+    <br>
+
+    <label>Prix :</label>
+    <input type="number" id="prix" oninput="calculTotal()">
+    <div id="prixErr" class="error">Le prix doit être supérieur à 0.</div>
+    <br>
+
+    <label>Quantité :</label>
+    <input type="number" id="qen" oninput="calculTotal()">
+    <div id="qenErr" class="error">La quantité doit être supérieure à 0.</div>
+    <br>
+
+    <label>Total :</label>
+    <input type="text" id="totl" readonly>
+    <br><br>
+
+    <button type="submit">Valider</button>
+    <button type="reset">Annuler</button>
+</form>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nom = document.getElementById("nom");
+    const age = document.getElementById("age");
+    const anne = document.getElementById("anne");
+    const prix = document.getElementById("prix");
+    const qen = document.getElementById("qen");
+    const totl = document.getElementById("totl");
+
+    let valid = true;
+
+    function check(condition, input, errorDiv) {
+        if (condition) {
+            input.classList.remove("invalid");
+            input.classList.add("valid");
+            errorDiv.style.display = "none";
+        } else {
+            input.classList.remove("valid");
+            input.classList.add("invalid");
+            errorDiv.style.display = "block";
+            valid = false;
+        }
+    }
+
+    // Vérifications
+    check(nom.value.length >= 5, nom, document.getElementById("nomErr"));
+    check(parseInt(age.value) >= 18, age, document.getElementById("ageErr"));
+    check(anne.value.length === 4, anne, document.getElementById("anneErr"));
+    check(prix.value > 0, prix, document.getElementById("prixErr"));
+    check(qen.value > 0, qen, document.getElementById("qenErr"));
+
+    // Calcul du total avant validation
+    calculTotal();
+
+    if (valid) {
+        this.submit();
+    }
+});
+
+function calculTotal() {
+    const prix = Number(document.getElementById("prix").value);
+    const qen  = Number(document.getElementById("qen").value);
+    const totl = document.getElementById("totl");
+
+    totl.value = prix * qen;
+}
+</script>
+
+</body>
+</html>
